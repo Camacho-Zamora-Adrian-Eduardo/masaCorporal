@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Calcula
+{% endblock titulo %}
+
+
+{% block contenido %}
+<main class="container bg-info">
+<form method="POST" action="{{ url_for('resultado') }}">
+    <div class=text-center justify-content-center>
+        <h3>Calcula de Gasto Energetico (TMB y GRT)</h3>
+
+        <div class="mb-4 col-12">
+            <label for="peso">Peso(kg):</label>
+            <input type="number" class="form-control" 
+                    id="peso" 
+                    name="peso" 
+                    required
+                    step=0.01
+                    value = "{{ request.form.get('peso','')}}">
+
+                    <div class="mb-4 col-12">
+            <label for="cm">Altura(cm):</label>
+            <input type="number"  class="form-control" 
+                    id="cm" 
+                    name="cm" 
+                    required
+                    step=0.01
+                    value = "{{ request.form.get('cm','')}}">
+
+                    <div class="card border-primary mb-3 container-center" >
+    <div class="card-header">Tu Indice de Masa Corporal</div>
+    <div class="card-body text-primary">
+    <p class="card-text">{{ IMG }}</p>
+    </div>
+</div>
+
+                
+        <button type="submit" class="btn btn-success col-6">Calcula IMC</button>
+</div>
+</form>
+    
+{% endblock contenido %}
